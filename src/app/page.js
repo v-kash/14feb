@@ -1,65 +1,208 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
-export default function Home() {
+const stages = [
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/jump-bear.gif",
+    noText: "No 😐",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/jump-bear.gif",
+    noText: "Are you sure?? 🥺",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/jump-bear.gif",
+    noText: "What if i gift you chocolate ?",
+  },
+
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/bear-crying.gif",
+    noText: "Pretty Please",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/jump-bear.gif",
+    noText: "What about a date at restaurant from ghumi ghumi option on bike ?",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/jump-bear.gif",
+    noText: "Please Pookie",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "but why ? 🥺",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "I am going to die",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "yep i am dead",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "Ok now you're talking to vikas's ghost",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "🥺🥺🥺",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "Pretty Please",
+  },
+  {
+    question: "Will you be my Valentine? 💖",
+    gif: "/sad-bear.gif",
+    noText: "No",
+  },
+];
+
+export default function ValentinePage() {
+  const [step, setStep] = useState(0);
+  const [noHits, setNoHits] = useState(0);
+  const [accepted, setAccepted] = useState(false);
+
+  const isFinalStage = step === stages.length - 1;
+
+  // Growth logic: fast first, slow infinite
+  const baseGrowth =
+    step < stages.length - 1 ? step * 12 : step * 12 + noHits * 4;
+
+  const rawSize = 64 + baseGrowth;
+
+  // 👇 cap size on mobile, unlimited on desktop
+  // const size = Math.min(rawSize, 240);
+  // const fontSize = Math.min(16 + baseGrowth * 0.15, 28);
+
+  const size = 64 + baseGrowth; // YES button square size
+  const fontSize = 16 + baseGrowth * 0.15;
+
+  // 🌹 Teddy switch condition
+  const showRoseBear = size > 220;
+  const currentGif = showRoseBear ? "/jump-bear.gif" : stages[step].gif;
+
+  if (accepted) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-center px-4">
+        <motion.h1
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 200 }}
+          className="text-5xl font-bold text-pink-700 mb-4"
+        >
+          Yayyy 💖💘
+        </motion.h1>
+
+        {/* 🧸 KISS TEDDY */}
+        <motion.div
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.2, type: "spring", stiffness: 120 }}
+          className="mb-6"
+        >
+          <Image
+            src="/bear-kiss.gif"
+            alt="kissing teddy"
+            width={260}
+            height={260}
+            priority
+          />
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="text-xl text-gray-700"
+        >
+          I knew you couldn’t say no 😌
+          <br /> Happy Valentine’s Day 💌
+        </motion.p>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div
+      className="min-h-screen flex flex-col items-center justify-center bg-[#FCFCFC]
+ text-center px-4 overflow-hidden"
+    >
+      {/* 🧸 TEDDY */}
+      <div
+        key={currentGif}
+        initial={{ y: 120, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 120, opacity: 0 }}
+        transition={{ type: "spring", stiffness: 120 }}
+        className="mb-6"
+      >
+        <Image src={currentGif} alt="teddy" width={220} height={220} priority />
+      </div>
+
+      {/* ❓ QUESTION */}
+      <motion.h1 className="text-3xl font-semibold text-gray-800 mb-8">
+        {stages[step].question}
+      </motion.h1>
+
+      {/* 🔘 BUTTONS */}
+      <div className="flex items-center gap-[10px] sm:gap-[20px] w-full justify-center">
+        {/* YES */}
+        <motion.button
+          style={{
+            width: size,
+            height: size,
+            fontSize: fontSize,
+          }}
+          transition={{ type: "spring", stiffness: 220, damping: 22 }}
+          onClick={() => setAccepted(true)}
+          className="
+  bg-pink-500 text-white font-bold shadow-xl 
+  flex items-center justify-center 
+  whitespace-nowrap
+  
+"
+        >
+          Yes 💖
+        </motion.button>
+
+        {/* NO */}
+        <motion.button
+          onClick={() => {
+            if (isFinalStage) {
+              setNoHits((prev) => prev + 1);
+            } else {
+              setStep((prev) => prev + 1);
+            }
+          }}
+          className="
+    px-4 py-3 
+    bg-gray-300 text-gray-700 
+    text-sm sm:text-base
+    max-w-[45vw] sm:max-w-none
+    whitespace-normal break-words
+    text-center
+    rounded-md
+  "
+        >
+          {showRoseBear ? "You already know 💕" : stages[step].noText}
+        </motion.button>
+      </div>
     </div>
   );
 }
